@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.35
+
+- Tell `sudo` to preserve each environment variable individually.
+  - This is needed to work around the switch to `sudo-rs`.
+
 ## v0.1.34
 
 - Accept manifests that set `license-file` but not `license`.
