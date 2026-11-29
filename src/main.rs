@@ -857,8 +857,15 @@ fn command_ex(cmd: &str, sudo: bool) -> Command {
             .expect("failed to run `which`");
         check_status(output.status).unwrap();
 
+        // Because Canonical is run by sub-sapient apes, they replaced all their perfectly
+        // functional tools with half-assed Rust rewrites and their "pseudo-sudo" does not support
+        // preserving the entire environment.
+        // Iterate over the environment and preserve each variable separately.
+        let preserve = env::vars().map(|(k, _)| k).collect::<Vec<_>>().join(",");
+
         let mut command = Command::new("sudo");
-        command.args(["-n", "-E", "--preserve-env=PATH"]);
+        command.arg("-n"); // non-interactive
+        command.arg(format!("--preserve-env={preserve}"));
         command.arg(str::from_utf8(&output.stdout).unwrap().trim_ascii());
         command.args(args);
         command
